@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="clickbtn">Click Me</button>
+    <script>
+      let buttonRef = window.document.getElementById("clickbtn");
+      buttonRef.style.backgroundColor = "pink";
+      buttonRef.onclick = function () {
+        console.log("Kuch to karna hai is fun me");
+      };
+      console.dir(buttonRef);
+
+      const text = "the cat sat on the mat the cat";
+      const freq = new Map();
+
+      for (let word of text.split(" ")) {
+        let wordFreq = freq.get(word) || 0;
+
+        freq.set(word, wordFreq + 1);
+      }
+
+      console.log(freq);
+
+      let obj = {
+        name: "Ashu",
+        age: 22,
+      };
+
+      // Obj to Map
+      let map = new Map(Object.entries(obj));
+
+      console.log(map);
+      console.log(Object.entries(obj));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TODO App</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        font-family: Arial, sans-serif;
+      }
+
+      .todo-box {
+        width: 360px;
+        padding: 24px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.08);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(10px);
+      }
+
+      .input-row {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 16px;
+      }
+
+      #todoInput {
+        flex: 1;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+      }
+
+      #createButton {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 8px;
+        background: #38bdf8;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      #createButton:hover {
+        background: #0ea5e9;
+      }
+
+      #todoContainer {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      #todoContainer li {
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.12);
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      #todoContainer li:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="todo-box">
+      <div class="input-row">
+        <input type="text" id="todoInput" placeholder="Enter your task here" />
+        <button id="createButton">Create</button>
+      </div>
+      <div>
+        <ul id="todoContainer"></ul>
+      </div>
+    </div>
+    <script>
+      const createButtonRef = document.getElementById("createButton");
+      const todoInputRef = document.getElementById("todoInput");
+      const todoContainerRef = document.getElementById("todoContainer");
+
+      (async () => {
+        fetch("https://api.freeapi.app/api/v1/public/quotes?page=1&limit=10&query=human", {
+          method: "GET",
+        })
+          .then((response) => response.json()) // JSON => return Promise Object
+          .then((data) => {
+            console.log(data.data.data);
+            for (const obj of data.data.data) {
+              const li = document.createElement("li");
+              li.innerText = obj.content;
+              todoContainerRef.appendChild(li);
+            }
+          }); // return response of Promise Object
+      })();
+
+      createButtonRef.addEventListener("click", function () {
+        const value = todoInputRef.value.trim();
+        console.log(value);
+        if (!value) {
+          return;
+        }
+        const li = document.createElement("li");
+        li.innerText = value;
+        li.addEventListener("click", function () {
+          li.remove();
+          li.value = null;
+        });
+
+        todoContainerRef.appendChild(li);
+        todoInputRef.value = "";
+      });
+    </script>
+  </body>
+</html>
